@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viktorija | Freelance Data Analyst</title>
+<meta name="description" content="Viktorija is a senior freelance data analyst with 6+ years in data management, market intelligence and marketing analytics. Python, MySQL and Power BI, turning messy data into clear, honest answers.">
+<meta property="og:title" content="Viktorija | Freelance Data Analyst">
+<meta property="og:description" content="I turn messy data into clear, honest answers. Four portfolio projects in Python and SQL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viktorijatt.github.io/">
+<meta name="theme-color" content="#FBF7EF">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1. PALETTE: change colours here, everything else follows
+   ========================================================== */
+:root {
+  --washi: #FBF7EF;        /* paper background */
+  --sumi: #1B1B20;         /* ink black (text) */
+  --sumi-soft: #4A4A55;    /* secondary text (AA on washi) */
+  --line: #E4DCCB;         /* faint grid lines */
+  --card: #FFFDF8;
+
+  --shu: #E8473B;   --shu-ink: #C2352A;   --shu-soft: #FDE7E4;      /* vermilion */
+  --ai: #1F3A93;    --ai-ink: #1F3A93;    --ai-soft: #E3E8FA;       /* indigo */
+  --matcha: #6B8F3A; --matcha-ink: #4A6B22; --matcha-soft: #E9F1DC; /* green */
+  --yamabuki: #F2B705; --yamabuki-ink: #7A5A00; --yamabuki-soft: #FFF3CC; /* yellow */
+  --sakura: #F4A6B8; --sakura-ink: #A8284F; --sakura-soft: #FDE8EE;  /* pink */
+
+  --terminal: #141C4A;     /* terminal panel */
+
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-label: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--sumi);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  padding-bottom: 56px;               /* room for the bottom navigation */
+  overflow-x: hidden;
+  /* washi paper: soft glows + faint fibres, CSS only */
+  background-color: var(--washi);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(244,166,184,.22), transparent 38%),
+    radial-gradient(circle at 92% 30%, rgba(31,58,147,.07), transparent 40%),
+    repeating-linear-gradient(97deg, rgba(120,95,50,.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(7deg, rgba(120,95,50,.025) 0 1px, transparent 1px 11px);
+}
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ai); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--sumi); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+.label { font-family: var(--font-label); font-weight: 500; letter-spacing: .08em; }
+.mono { font-family: var(--font-mono); }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+section, .sheet { scroll-margin-top: 100px; }
+
+/* ==========================================================
+   3. FORMULA BAR + COLUMN LETTERS (top strip)
+   ========================================================== */
+.topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,253,248,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.formula { display: flex; align-items: center; gap: 12px; padding: 8px 16px; font-family: var(--font-mono); font-size: .85rem; min-width: 0; }
+.namebox { border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; background: #fff; min-width: 3.4em; text-align: center; font-weight: 600; color: var(--shu-ink); }
+.fx { color: var(--ai); font-weight: 600; font-style: italic; }
+.formula code { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.formula .fn { color: var(--shu-ink); font-weight: 600; }
+.formula .str { color: var(--matcha-ink); }
+.cols { display: none; font-family: var(--font-mono); font-size: .68rem; color: var(--sumi-soft); }
+.cols div { width: min(1120px, 100% - 32px); margin-inline: auto; display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; border-top: 1px dashed var(--line); }
+.cols span { padding: 1px 0; border-left: 1px dashed var(--line); }
+.cols span:last-child { border-right: 1px dashed var(--line); }
+.gutter { display: none; }
+@media (min-width: 1000px) {
+  .cols { display: block; }
+  .gutter { display: flex; flex-direction: column; position: fixed; top: 96px; left: 0; width: 38px; bottom: 76px; overflow: hidden; z-index: 1;
+    font-family: var(--font-mono); font-size: .68rem; color: var(--sumi-soft); text-align: center; border-right: 1px dashed var(--line); pointer-events: none; }
+  .gutter span { padding: 14px 0 15px; border-bottom: 1px dashed var(--line); opacity: .8; }
+}
+
+/* ==========================================================
+   4. BUTTONS, PILLS, CELLS
+   ========================================================== */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; border: 2px solid var(--sumi); background: var(--sumi); color: #fff;
+  font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(27,27,32,.18); }
+.pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .88rem; font-weight: 500; background: var(--c-soft, var(--ai-soft)); color: var(--c-ink, var(--ai-ink)); border: 1px solid currentColor; }
+.cell { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 24px; }
+.sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; }
+.sec-head .label { color: var(--shu-ink); font-size: 1.05rem; }
+.sec-head .ref { font-family: var(--font-mono); font-size: .8rem; color: var(--sumi-soft); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; background: #fff; }
+
+/* ==========================================================
+   5. HERO: intro text + terminal + messy table
+   ========================================================== */
+.hero { position: relative; padding: 40px 0 28px; }
+.hero::before { /* seigaiha waves, light decorative accent */
+  content: ""; position: absolute; right: 0; top: 0; width: min(560px, 90%); height: 260px; z-index: -1; opacity: .9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%231F3A93' stroke-opacity='.16' stroke-width='1.3'%3E%3Ccircle cx='0' cy='30' r='28'/%3E%3Ccircle cx='0' cy='30' r='19'/%3E%3Ccircle cx='0' cy='30' r='10'/%3E%3Ccircle cx='60' cy='30' r='28'/%3E%3Ccircle cx='60' cy='30' r='19'/%3E%3Ccircle cx='60' cy='30' r='10'/%3E%3Ccircle cx='30' cy='15' r='28'/%3E%3Ccircle cx='30' cy='15' r='19'/%3E%3Ccircle cx='30' cy='15' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(200deg, #000 20%, transparent 75%); mask-image: linear-gradient(200deg, #000 20%, transparent 75%);
+}
+.hero-intro { display: grid; gap: 14px; margin-bottom: 26px; max-width: 760px; }
+.eyebrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .95rem; }
+.eyebrow .tag { background: var(--shu-ink); color: #fff; padding: 2px 12px; border-radius: 999px; font-weight: 600; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.8rem); font-weight: 800; }
+h1 .accent { color: var(--shu-ink); }
+.lead { font-size: clamp(1.15rem, 2.4vw, 1.45rem); color: var(--sumi-soft); }
+.terminal { background: var(--terminal); color: #E9ECFF; border-radius: 20px; box-shadow: 0 24px 50px -20px rgba(20,28,74,.55); overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 18px; background: rgba(255,255,255,.06); font: .8rem var(--font-mono); color: #AEB8F2; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot:nth-child(1) { background: var(--shu); } .dot:nth-child(2) { background: var(--yamabuki); } .dot:nth-child(3) { background: var(--matcha); }
+.term-bar span:last-child { margin-left: 8px; }
+#term-out { padding: 18px 22px 22px; font: 400 clamp(.82rem, 1.9vw, 1rem)/1.75 var(--font-mono); min-height: 340px; }
+.tl { overflow-wrap: anywhere; }
+.ps { color: #A8DB6B; }
+.kw { color: var(--sakura); font-weight: 600; }
+.st { color: #FFD866; }
+.dim { color: #AEB8F2; }
+.cursor { display: inline-block; width: .6em; height: 1.1em; background: #E9ECFF; vertical-align: text-bottom; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+.rt { display: grid; margin: 6px 0 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; overflow: hidden; max-width: 640px; }
+.rr { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 14px; padding: 4px 14px; text-decoration: none; color: #E9ECFF; border-top: 1px solid rgba(255,255,255,.1); }
+.rt.two .rr { grid-template-columns: 1fr 1fr; }
+.rr:first-child { border-top: 0; }
+.rr.head { background: rgba(255,255,255,.08); color: #AEB8F2; }
+a.rr:hover, a.rr:focus-visible { background: rgba(255,255,255,.14); }
+a.rr b { color: #B9E67E; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a.rr .label { color: #FFD866; font-size: .85em; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 4px 0; align-items: center; }
+.chips .label { font: .8rem var(--font-mono); color: var(--sumi-soft); }
+.chip { font: 500 .9rem var(--font-mono); padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--ai); background: #fff; color: var(--ai-ink); cursor: pointer; transition: background .15s, color .15s; }
+.chip:hover { background: var(--ai); color: #fff; }
+.chip:nth-of-type(2) { border-color: var(--matcha-ink); color: var(--matcha-ink); } .chip:nth-of-type(2):hover { background: var(--matcha-ink); color: #fff; }
+.chip:nth-of-type(3) { border-color: var(--sakura-ink); color: var(--sakura-ink); } .chip:nth-of-type(3):hover { background: var(--sakura-ink); color: #fff; }
+
+/* messy table (signature touch) */
+.messy { margin: 28px 0 0; display: grid; gap: 22px; grid-template-columns: 1fr; align-items: center; }
+.messy figcaption { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 700; }
+.messy figcaption small { display: block; font-size: .92rem; font-weight: 400; color: var(--sumi-soft); margin-top: 6px; }
+.mt-card { padding: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; }
+.mt { width: 100%; border-collapse: collapse; font: .9rem var(--font-mono); }
+.mt th { text-align: left; color: var(--sumi-soft); font-weight: 600; border-bottom: 2px solid var(--line); padding: 6px 8px; }
+.mt td { padding: 7px 8px; border-bottom: 1px dashed var(--line); white-space: pre; transition: opacity .25s, background .4s; height: 2.4em; }
+.mt td span { display: inline-block; transition: opacity .2s, transform .2s; }
+.mt td.out span { opacity: 0; transform: translateY(-4px); }
+.mt tr.dupe { transition: opacity .6s; }
+.mt.clean tr.dupe { opacity: .15; text-decoration: line-through; }
+.mt.clean td.flag { background: var(--yamabuki-soft); color: var(--yamabuki-ink); font-weight: 600; }
+.mt.clean td.ok { color: var(--matcha-ink); }
+.hint { font: .78rem var(--font-mono); color: var(--sumi-soft); padding: 8px 8px 0; }
+@media (min-width: 860px) { .messy { grid-template-columns: 1fr 1.25fr; } }
+
+/* ==========================================================
+   6. PROJECT SHEETS (each project sets --c colours)
+   ========================================================== */
+.sheet { --c: var(--shu); --c-ink: var(--shu-ink); --c-soft: var(--shu-soft); --on: #fff;
+  position: relative; margin-bottom: 36px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); overflow: hidden; box-shadow: 0 14px 30px -22px rgba(27,27,32,.4); }
+#p2 { --c: var(--ai); --c-ink: var(--ai-ink); --c-soft: var(--ai-soft); }
+#p3 { --c: var(--matcha-ink); --c-ink: var(--matcha-ink); --c-soft: var(--matcha-soft); }
+#p4 { --c: var(--yamabuki); --c-ink: var(--yamabuki-ink); --c-soft: var(--yamabuki-soft); --on: var(--sumi); }
+.sheet-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 24px; background: var(--c); color: var(--on); }
+.sheet-top .ref { font: 600 .8rem var(--font-mono); background: rgba(255,255,255,.9); color: var(--sumi); padding: 1px 9px; border-radius: 6px; }
+.sheet-top .label { font-size: 1.05rem; font-weight: 700; }
+.sheet-top .num { margin-left: auto; font: .8rem var(--font-mono); }
+.sheet-body { display: grid; gap: 26px; padding: 26px 24px 28px; }
+.sheet h3 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 700; color: var(--sumi); }
+.q { color: var(--sumi-soft); font-size: 1.1rem; margin-top: 8px; }
+.q b { color: var(--c-ink); }
+.kpis { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 20px 0; }
+.kpi { border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px 16px; background: #fff; }
+.kpi .big { font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.1; color: var(--c-ink); overflow-wrap: anywhere; }
+.kpi .big.sm { font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+.kpi .lab { font-size: .95rem; color: var(--sumi-soft); line-height: 1.4; margin-top: 4px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.btn.c { background: var(--c); border-color: var(--c); color: var(--on); }
+.shots { display: grid; gap: 14px; align-content: start; }
+.shot { margin: 0; }
+.zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; position: relative; }
+.zoom img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.zoom:hover img { transform: scale(1.02); }
+.zoom::after { content: "Click to enlarge"; position: absolute; right: 8px; bottom: 8px; font: .72rem var(--font-mono); background: var(--sumi); color: #fff; padding: 2px 8px; border-radius: 6px; }
+.shot figcaption { font-size: .85rem; color: var(--sumi-soft); margin-top: 6px; }
+@media (min-width: 640px) { .kpis { grid-template-columns: repeat(3, 1fr); } .sheet-body { padding: 30px 32px 34px; } }
+@media (min-width: 1000px) { .sheet-body { grid-template-columns: 1.05fr 1fr; gap: 36px; } .kpis { grid-template-columns: 1fr; } }
+
+/* lightbox */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(20,28,74,.82); }
+dialog.lb img { display: block; max-width: 96vw; max-height: 86vh; background: #fff; border-radius: 10px; }
+dialog.lb .btn { display: block; margin: 0 0 8px auto; padding: 6px 16px; background: #fff; color: var(--sumi); border-color: #fff; }
+
+/* ==========================================================
+   7. SERVICES, ABOUT, CONTACT, FOOTER
+   ========================================================== */
+main > section { padding: 40px 0; }
+.grid4 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
+.svc { border-top: 6px solid var(--c); display: grid; gap: 8px; align-content: start; }
+.svc .label { color: var(--c-ink); font-size: .95rem; font-weight: 700; }
+.svc h3 { font-size: 1.25rem; }
+.svc p { color: var(--sumi-soft); }
+.about-grid { display: grid; gap: 20px; }
+@media (min-width: 860px) { .about-grid { grid-template-columns: 1.3fr 1fr; } }
+.about-grid p + p { margin-top: 12px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+/* Contact: the same dark indigo as the terminal, with the site's own colours */
+.contact { text-align: center; padding: clamp(40px, 7vw, 76px) 22px 26px; background: var(--terminal); color: #E9ECFF; border-radius: 20px; box-shadow: 0 24px 50px -20px rgba(20,28,74,.55); }
+.contact .prompt { font: .9rem var(--font-mono); color: #AEB8F2; margin: 0 0 14px; }
+.contact .prompt span { color: #9BE37C; }
+.contact h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); letter-spacing: -.02em; margin: 0; color: #fff; }
+.contact > p:not(.prompt) { margin: 12px auto 30px; max-width: 520px; color: #C9D0F5; font-size: 1.08rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.contact .btn { font: inherit; font-weight: 600; cursor: pointer; padding: 13px 28px; }
+.contact .btn.main { background: var(--shu-ink); border-color: var(--shu-ink); color: #fff; }
+.contact .btn.ghost { background: transparent; color: #fff; border: 1px solid #5B66A8; }
+.contact .btn.ghost:hover { border-color: #fff; }
+.contact .btn:focus-visible, .socials a:focus-visible { outline: 2px solid var(--yamabuki); outline-offset: 3px; }
+.socials { display: flex; gap: 10px; justify-content: center; list-style: none; padding: 0; margin: 24px 0 32px; }
+.socials a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #5B66A8; color: #E9ECFF; transition: background .2s, color .2s, border-color .2s; }
+.socials a:hover { background: #fff; color: var(--terminal); border-color: #fff; }
+.card-foot { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: center; font: .8rem var(--font-mono); color: #AEB8F2; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
+
+/* ==========================================================
+   8. SHEET TABS (fixed bottom navigation)
+   ========================================================== */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255,253,248,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
+.tabs ul { display: flex; gap: 4px; justify-content: center; list-style: none; margin: 0 auto; padding: 0 12px; max-width: 1120px; overflow-x: auto; scrollbar-width: none; }
+.tabs ul::-webkit-scrollbar { display: none; }
+.tabs a { --tc: var(--shu); display: flex; align-items: center; white-space: nowrap; text-decoration: none; padding: 14px 16px 12px;
+  color: var(--sumi-soft); font-size: .9rem; font-weight: 500; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+/* Each tab keeps its section colour, but only as a thin underline when active */
+.tabs li:nth-child(2) a { --tc: var(--ai); }
+.tabs li:nth-child(3) a { --tc: var(--matcha-ink); }
+.tabs li:nth-child(4) a { --tc: var(--yamabuki); }
+.tabs li:nth-child(5) a { --tc: var(--sakura); }
+.tabs a:hover { color: var(--sumi); }
+.tabs a[aria-current="true"] { color: var(--sumi); font-weight: 600; border-bottom-color: var(--tc); }
+.tabs a:focus-visible { outline-offset: -4px; }
+@media (max-width: 560px) { a.rr .label { display: none; } .rr { grid-template-columns: 1.6em 1fr; } .tabs a .label { display: none; } .tabs ul { justify-content: flex-start; } .tabs a { padding: 12px 12px 10px; } .formula { gap: 8px; padding: 8px 12px; } }
+
+/* ==========================================================
+   RESUME: button in the top bar + full-screen dialog
+   ========================================================== */
+.resume-btn { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--sumi); font: 600 .85rem var(--font-body); cursor: pointer; transition: border-color .2s, color .2s; }
+.resume-btn:hover { border-color: var(--shu); color: var(--shu-ink); }
+.resume-overlay { position: fixed; inset: 0; z-index: 100; background: var(--washi); display: flex; flex-direction: column; }
+.resume-overlay[hidden] { display: none; }
+.resume-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--line); background: var(--card); }
+.resume-bar .mono { font: 600 .9rem var(--font-mono); margin: 0; display: flex; align-items: center; gap: 10px; }
+.resume-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--matcha); }
+.resume-actions { display: flex; align-items: center; gap: 10px; }
+.btn.small { padding: 9px 18px; font-size: .9rem; background: var(--shu-ink); border-color: var(--shu-ink); color: #fff; }
+.close-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--sumi); }
+.close-btn:hover { border-color: var(--sumi); }
+.resume-scroll { overflow-y: auto; padding: clamp(16px, 4vw, 48px) 16px 60px; }
+.resume-card { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: clamp(28px, 6vw, 72px); box-shadow: 0 20px 40px -24px rgba(27,27,32,.25); }
+.resume-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 24px 40px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.resume-head > div { flex: 1 1 320px; }
+.resume-head h3 { font-size: clamp(1.8rem, 4.4vw, 2.8rem); font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: -.01em; color: var(--sumi); }
+.resume-head .role { color: var(--sumi-soft); font-size: 1.1rem; font-weight: 500; margin: 14px 0 0; line-height: 1.5; }
+.sep { color: var(--line); margin: 0 4px; }
+.resume-contact { flex: 0 1 340px; list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 14px; color: var(--sumi-soft); font-size: .98rem; }
+.resume-contact li { display: flex; align-items: flex-start; gap: 12px; }
+.resume-contact svg { flex: none; margin-top: 2px; color: var(--sumi); }
+.resume-contact a { color: var(--sumi-soft); text-decoration: none; }
+.resume-contact a:hover { color: var(--shu-ink); text-decoration: underline; }
+.resume-card section { margin-top: 40px; }
+.r-label { font: 700 .95rem var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sumi); margin: 0 0 16px; }
+.resume-card p { color: var(--sumi-soft); line-height: 1.75; margin: 0; }
+.job { margin-bottom: 26px; }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.job h4 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--sumi); }
+.job .dates { font-size: .9rem; color: var(--sumi-soft); white-space: nowrap; }
+.job .org { color: var(--sumi-soft); margin: 4px 0 10px; }
+.job ul { margin: 0; padding-left: 20px; color: var(--sumi-soft); line-height: 1.7; }
+.job li { margin-bottom: 4px; }
+.skill-list { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; margin: 0; color: var(--sumi-soft); line-height: 1.6; }
+.skill-list dt { font-weight: 700; color: var(--sumi); }
+.skill-list dd { margin: 0; }
+@media (max-width: 560px) { .skill-list { grid-template-columns: 1fr; gap: 2px; } .skill-list dd { margin-bottom: 10px; } }
+body.no-scroll { overflow: hidden; }
+@media (max-width: 560px) { .resume-btn { padding: 6px 10px; } .btn.small { padding: 8px 12px; } }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Top strip: formula bar + faint column letters -->
+<header class="topbar">
+  <div class="formula">
+    <span class="namebox" id="cellref" aria-hidden="true">A1</span>
+    <span class="fx" aria-hidden="true">fx</span>
+    <code><span class="fn">=ANALYSE</span>(data, <span class="str">"clarity"</span>)</code>
+    <button class="resume-btn" type="button" id="open-resume" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+      Resume
+    </button>
+  </div>
+  <div class="cols" aria-hidden="true"><div><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div></div>
+</header>
+<div class="gutter" id="gutter" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section id="home" class="hero" data-cell="A1" data-tab="home" aria-labelledby="h-home">
+    <div class="wrap">
+      <div class="hero-intro">
+        <p class="eyebrow"><span class="tag">Freelance Data Analyst</span></p>
+        <h1 id="h-home">Hi, I'm <span class="accent">Viktorija</span>.</h1>
+        <p class="lead">I turn messy data into clear, honest answers. Python, SQL and careful cleaning for small teams and growing businesses.</p>
+      </div>
+
+      <div class="terminal" role="region" aria-label="Interactive terminal introducing Viktorija and her projects">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>viktorija ~ mysql</span></div>
+        <div id="term-out"></div>
+      </div>
+      <div class="chips" role="group" aria-label="Quick links">
+        <span class="label">try:</span>
+        <button class="chip" type="button" data-q="SELECT * FROM projects;" data-go="#projects">view projects</button>
+        <button class="chip" type="button" data-q="SELECT * FROM services;" data-go="#services">services</button>
+        <button class="chip" type="button" data-q="SELECT * FROM contact;" data-go="#contact">contact</button>
+      </div>
+
+      <figure class="messy">
+        <figcaption>Turning messy data into clear answers.<small>Hover, tap, or press Enter on the table to clean it (illustrative example).</small></figcaption>
+        <div class="cell mt-card" role="button" tabindex="0" id="messy" aria-pressed="false" aria-label="Messy example table. Activate to clean it.">
+          <table class="mt" id="mt">
+            <thead><tr><th>name</th><th>city</th><th>amount</th></tr></thead>
+            <tbody>
+              <tr><td data-m="  alice  smith " data-c="Alice Smith"></td><td data-m="LONDON" data-c="London"></td><td data-m="120" data-c="120"></td></tr>
+              <tr><td data-m="BOB jones" data-c="Bob Jones"></td><td data-m="berlin " data-c="Berlin"></td><td class="blank" data-m="" data-c="n/a"></td></tr>
+              <tr><td data-m=" carol   DIAZ" data-c="Carol Diaz"></td><td data-m=" Madrid" data-c="Madrid"></td><td data-m="85" data-c="85"></td></tr>
+              <tr class="dupe"><td data-m="  alice  smith " data-c="Alice Smith"></td><td data-m="LONDON" data-c="London"></td><td data-m="120" data-c="120"></td></tr>
+            </tbody>
+          </table>
+          <div class="hint" id="hint"></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" data-cell="B2" data-tab="projects" aria-labelledby="h-projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="ref mono">B2</span><h2 id="h-projects">Projects</h2></div>
+
+      <!-- Project 1 -->
+      <article class="sheet" id="p1" data-cell="B3" data-tab="projects" aria-labelledby="h-p1">
+        <div class="sheet-top"><span class="ref">B3</span><span class="label">cleaning</span><span class="num">sheet 1 / 4</span></div>
+        <div class="sheet-body">
+          <div>
+            <h3 id="h-p1">NYC Flights: Data Cleaning</h3>
+            <p class="q"><b>Business question:</b> a client hands over five raw exports; can they be made trustworthy and database-ready?</p>
+            <div class="kpis">
+              <div class="kpi"><div class="big">435,352</div><div class="lab">flights cleaned</div></div>
+              <div class="kpi"><div class="big">47</div><div class="lab">data-quality issues logged and resolved</div></div>
+              <div class="kpi"><div class="big">0</div><div class="lab">values invented: nothing imputed; 10,738 cancelled flights kept and flagged</div></div>
+            </div>
+            <ul class="tools" aria-label="Tools used"><li class="pill">Python</li><li class="pill">pandas</li><li class="pill">Jupyter</li><li class="pill">Git/GitHub</li></ul>
+            <a class="btn c" href="https://github.com/ViktorijaTT/nyc-flights-data-cleaning">View on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shots">
+            <figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: missing values in the raw exports"><img src="assets/flights-cleaning-missing-values.png" alt="Chart of missing values per column in the raw NYC flights data before cleaning" loading="lazy"></button><figcaption>Missing values in the raw exports, before cleaning.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="sheet" id="p2" data-cell="B4" data-tab="projects" aria-labelledby="h-p2">
+        <div class="sheet-top"><span class="ref">B4</span><span class="label">database</span><span class="num">sheet 2 / 4</span></div>
+        <div class="sheet-body">
+          <div>
+            <h3 id="h-p2">NYC Flights: SQL Analysis</h3>
+            <p class="q"><b>Business question:</b> what can an airport or travel client learn from a relational database of every 2023 NYC departure?</p>
+            <div class="kpis">
+              <div class="kpi"><div class="big">12</div><div class="lab">business queries (joins, CTEs, window functions)</div></div>
+              <div class="kpi"><div class="big sm">88.6% → 66.3%</div><div class="lab">on-time rate falls from 6am to 10pm</div></div>
+              <div class="kpi"><div class="big">8.68%</div><div class="lab">July cancellation rate</div></div>
+            </div>
+            <ul class="tools" aria-label="Tools used"><li class="pill">SQL (MySQL)</li><li class="pill">Joins</li><li class="pill">CTEs</li><li class="pill">Window functions</li></ul>
+            <a class="btn c" href="https://github.com/ViktorijaTT/nyc-flights-sql-analysis">View on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shots">
+            <figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: on-time rate by hour"><img src="assets/flights-sql-on-time-by-hour.png" alt="Chart showing the share of NYC flights departing on time by hour of day, falling from 88.6% at 6am to 66.3% at 10pm" loading="lazy"></button><figcaption>On-time rate by hour of day.</figcaption></figure>
+            <figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: database diagram"><img src="assets/flights-sql-er-diagram.png" alt="Entity-relationship diagram of the relational flights database showing its tables and keys" loading="lazy"></button><figcaption>The relational database design.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="sheet" id="p3" data-cell="B5" data-tab="projects" aria-labelledby="h-p3">
+        <div class="sheet-top"><span class="ref">B5</span><span class="label">visualisation</span><span class="num">sheet 3 / 4</span></div>
+        <div class="sheet-body">
+          <div>
+            <h3 id="h-p3">Bank Marketing: Campaign Visuals</h3>
+            <p class="q"><b>Business question:</b> where did a bank's phone-campaign conversions actually come from?</p>
+            <div class="kpis">
+              <div class="kpi"><div class="big">41,176</div><div class="lab">real contacts analysed</div></div>
+              <div class="kpi"><div class="big">11.3%</div><div class="lab">overall conversion</div></div>
+              <div class="kpi"><div class="big sm">65.1% vs 8.8%</div><div class="lab">past subscribers said yes 65.1% of the time vs 8.8% for new clients</div></div>
+            </div>
+            <ul class="tools" aria-label="Tools used"><li class="pill">Python</li><li class="pill">pandas</li><li class="pill">matplotlib</li><li class="pill">seaborn</li></ul>
+            <a class="btn c" href="https://github.com/ViktorijaTT/bank-marketing-campaign-visuals">View on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shots">
+            <figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: campaign summary dashboard"><img src="assets/bank-campaign-summary-dashboard.png" alt="Summary dashboard of bank phone-campaign results: conversion over time, by previous outcome and by channel" loading="lazy"></button><figcaption>Summary dashboard of the campaign.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="sheet" id="p4" data-cell="B6" data-tab="projects" aria-labelledby="h-p4">
+        <div class="sheet-top"><span class="ref">B6</span><span class="label">prediction</span><span class="num">sheet 4 / 4</span></div>
+        <div class="sheet-body">
+          <div>
+            <h3 id="h-p4">Bank Marketing: Lead Scoring</h3>
+            <p class="q"><b>Business question:</b> who should a call centre phone first?</p>
+            <div class="kpis">
+              <div class="kpi"><div class="big">39.5%</div><div class="lab">of subscribers reached by the top 20% of scored clients</div></div>
+              <div class="kpi"><div class="big">≈2×</div><div class="lab">better than random calling</div></div>
+              <div class="kpi"><div class="big sm">Time-ordered</div><div class="lab">test: validated on later, unseen calls</div></div>
+            </div>
+            <ul class="tools" aria-label="Tools used"><li class="pill">Python</li><li class="pill">pandas</li><li class="pill">scikit-learn</li><li class="pill">matplotlib</li></ul>
+            <a class="btn c" href="https://github.com/ViktorijaTT/bank-marketing-lead-scoring">View on GitHub <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="shots">
+            <figure class="shot"><button class="zoom" type="button" aria-label="Enlarge image: cumulative gains chart"><img src="assets/bank-lead-scoring-cumulative-gains.png" alt="Cumulative gains chart: calling the top-scored 20% of clients reaches 39.5% of all subscribers, about twice as good as random" loading="lazy"></button><figcaption>Cumulative gains: how quickly good leads are found.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" data-cell="C8" data-tab="services" aria-labelledby="h-services">
+    <div class="wrap">
+      <div class="sec-head"><span class="ref mono">C8</span><h2 id="h-services">Services</h2></div>
+      <div class="grid4">
+        <article class="cell svc" style="--c: var(--shu); --c-ink: var(--shu-ink)"><span class="label">cleaning</span><h3>Data cleaning and preparation</h3><p>I turn raw, inconsistent exports into tidy, documented data you can trust.</p></article>
+        <article class="cell svc" style="--c: var(--ai); --c-ink: var(--ai-ink)"><span class="label">database</span><h3>SQL reporting and database queries</h3><p>I write clear MySQL queries that answer your business questions and feed regular reports.</p></article>
+        <article class="cell svc" style="--c: var(--matcha); --c-ink: var(--matcha-ink)"><span class="label">visualisation</span><h3>Dashboards and visual reports</h3><p>I build charts and summaries that make results easy to understand at a glance.</p></article>
+        <article class="cell svc" style="--c: var(--yamabuki); --c-ink: var(--yamabuki-ink)"><span class="label">prediction</span><h3>Marketing and campaign analysis</h3><p>I show which customers and channels drive results, so you can focus your effort.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-cell="D10" data-tab="about" aria-labelledby="h-about">
+    <div class="wrap">
+      <div class="sec-head"><span class="ref mono">D10</span><h2 id="h-about">About</h2></div>
+      <!-- EDIT: personalise -->
+      <div class="about-grid">
+        <div class="cell">
+          <p>I'm a senior data analyst with more than six years of experience in data management, market intelligence and marketing analytics.</p>
+          <p>I build data pipelines and turn large, messy datasets into clear reports that support decisions. I work mainly in Python, MySQL, Excel and Power BI.</p>
+          <p>Clients work with me when they need data they can trust and answers they can act on.</p>
+        </div>
+        <div class="cell">
+          <strong>Skills</strong>
+          <ul class="skills">
+            <li class="pill" style="--c-soft: var(--shu-soft); --c-ink: var(--shu-ink)">Python</li>
+            <li class="pill" style="--c-soft: var(--shu-soft); --c-ink: var(--shu-ink)">pandas</li>
+            <li class="pill" style="--c-soft: var(--shu-soft); --c-ink: var(--shu-ink)">matplotlib</li>
+            <li class="pill" style="--c-soft: var(--shu-soft); --c-ink: var(--shu-ink)">seaborn</li>
+            <li class="pill" style="--c-soft: var(--shu-soft); --c-ink: var(--shu-ink)">scikit-learn</li>
+            <li class="pill">SQL (MySQL)</li>
+            <li class="pill">Data pipelines</li>
+            <li class="pill" style="--c-soft: var(--matcha-soft); --c-ink: var(--matcha-ink)">Power BI</li>
+            <li class="pill" style="--c-soft: var(--matcha-soft); --c-ink: var(--matcha-ink)">Excel</li>
+            <li class="pill" style="--c-soft: var(--matcha-soft); --c-ink: var(--matcha-ink)">Data cleaning</li>
+            <li class="pill" style="--c-soft: var(--matcha-soft); --c-ink: var(--matcha-ink)">Data visualisation</li>
+            <li class="pill" style="--c-soft: var(--yamabuki-soft); --c-ink: var(--yamabuki-ink)">Statistics</li>
+            <li class="pill" style="--c-soft: var(--yamabuki-soft); --c-ink: var(--yamabuki-ink)">Google Analytics</li>
+            <li class="pill" style="--c-soft: var(--yamabuki-soft); --c-ink: var(--yamabuki-ink)">Microsoft Clarity</li>
+            <li class="pill" style="--c-soft: var(--yamabuki-soft); --c-ink: var(--yamabuki-ink)">Jupyter</li>
+            <li class="pill" style="--c-soft: var(--sakura-soft); --c-ink: var(--sakura-ink)">Git/GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-cell="E12" data-tab="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div class="contact">
+        <p class="prompt" aria-hidden="true"><span>mysql&gt;</span> SELECT contact FROM viktorija;</p>
+        <h2 id="h-contact">Have data? Let's find the answer.</h2>
+        <p>Tell me what you need to find out, and I'll reply with how I can help.</p>
+        <!-- Contact email and LinkedIn: change here and in the Resume section if they ever change -->
+        <div class="btns">
+          <a class="btn main" href="mailto:viktorija_talevska@hotmail.com">Let's connect</a>
+          <button class="btn ghost" type="button" id="copy-email" data-email="viktorija_talevska@hotmail.com">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Copy email</span>
+          </button>
+        </div>
+        <ul class="socials" aria-label="Profiles">
+          <li><a href="https://www.linkedin.com/in/viktorija-talevska-trajkovska/" aria-label="LinkedIn">
+            <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M1.5 6h3v10.5h-3zM3 1.2a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM6.6 6h2.9v1.4h.04c.4-.76 1.38-1.56 2.85-1.56 3.05 0 3.6 2 3.6 4.6v6.06h-3v-5.4c0-1.28-.02-2.93-1.79-2.93-1.79 0-2.06 1.4-2.06 2.84v5.49h-3z"/></svg></a></li>
+          <li><a href="https://github.com/ViktorijaTT" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></li>
+          <li><a href="mailto:viktorija_talevska@hotmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+        </ul>
+        <footer class="card-foot">
+          <span>Made with curiosity, care &amp; coffee.</span>
+          <span>&copy; 2026 Viktorija Talevska Trajkovska</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RESUME: opened by the "Resume" button in the top bar. EDIT: update together with the PDF in assets/ -->
+<div class="resume-overlay" id="resume" role="dialog" aria-modal="true" aria-labelledby="resume-title" hidden>
+  <div class="resume-bar">
+    <p class="mono"><span class="dot" aria-hidden="true"></span><span id="resume-title">Viktorija — Resume</span></p>
+    <div class="resume-actions">
+      <a class="btn small" href="assets/Viktorija-Talevska-Trajkovska-CV.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg> Download PDF</a>
+      <button class="close-btn" type="button" id="close-resume" aria-label="Close resume">&times;</button>
+    </div>
+  </div>
+  <div class="resume-scroll">
+    <article class="resume-card">
+      <header class="resume-head">
+        <div>
+          <h3>VIKTORIJA TALEVSKA TRAJKOVSKA</h3>
+          <p class="role">Data Management Engineer <span class="sep">|</span> Senior Data Analyst <span class="sep">|</span> Market Intelligence</p>
+        </div>
+        <ul class="resume-contact">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:viktorija_talevska@hotmail.com">viktorija_talevska@hotmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Veles, North Macedonia <span class="sep">|</span> Open to remote work</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><a href="https://www.linkedin.com/in/viktorija-talevska-trajkovska/">LinkedIn profile</a></li>
+        </ul>
+      </header>
+
+      <section>
+        <h4 class="r-label">Professional summary</h4>
+        <p>Data analyst with 6+ years of experience in data management and analysis, with strong quantitative skills and technical expertise in Python, MySQL, Excel, Power BI and Google Analytics. Experienced in documenting data pipelines and turning large datasets into clear, client-ready insights. Replaced manual data preparation with Python automation, saving time and reducing errors.</p>
+      </section>
+
+      <section>
+        <h4 class="r-label">Professional experience</h4>
+        
+        <div class="job">
+          <div class="job-head"><h4>Data Management Engineer</h4><span class="dates">Feb 2024 – Present</span></div>
+          <p class="org">Shortlister</p>
+          <ul><li>Technical documentation for data pipelines and processes.</li><li>Building the bridge between raw data and actionable insights.</li><li>Setting up AI workflows that connect assistants to live data (MySQL, PostgreSQL, Google Analytics) through MCP connectors.</li></ul>
+        </div>
+        
+        <div class="job">
+          <div class="job-head"><h4>Market Intelligence Analyst</h4><span class="dates">Sep 2022 – Feb 2024</span></div>
+          <p class="org">Shortlister</p>
+          <ul><li>Analysed large datasets to identify actionable insights.</li><li>Conducted research, analysis and predictive modelling to develop content and produce data.</li><li>Turned research and analysis results into clear narratives and visual presentations.</li><li>Defined and tracked quality assurance metrics, acceptance thresholds, procedures and documentation.</li></ul>
+        </div>
+        
+        <div class="job">
+          <div class="job-head"><h4>Social Sampling Methodologist</h4><span class="dates">Oct 2018 – Sep 2022</span></div>
+          <p class="org">Sample Solutions BV</p>
+          <ul><li>Processed and prepared large amounts of data for delivery directly to clients.</li><li>Data analysis with Python.</li><li>Direct communication with clients.</li><li>Market research and analytics; paper study and documentation writing.</li></ul>
+        </div>
+      </section>
+
+      <section>
+        <h4 class="r-label">Education</h4>
+        <div class="job">
+          <div class="job-head"><h4>Bachelor of Electrical Engineering</h4><span class="dates">2013 – 2018</span></div>
+          <p class="org">Ss. Cyril and Methodius University <span class="sep">|</span> North Macedonia</p>
+        </div>
+      </section>
+
+      <section>
+        <h4 class="r-label">Skills</h4>
+        <dl class="skill-list">
+          <dt>Technical</dt><dd>Python, MySQL, Excel, Power BI, Google Analytics, Microsoft Clarity</dd>
+          <dt>Professional</dt><dd>Project management, leadership, effective communication, critical thinking, time management, teamwork</dd>
+          <dt>Languages</dt><dd>English (professional), Macedonian (native)</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h4 class="r-label">Tools</h4>
+        <dl class="skill-list">
+          <dt>Data</dt><dd>Jupyter, VS Code, DBeaver, Git &amp; GitHub</dd>
+          <dt>Web analytics</dt><dd>Google Analytics, Semrush</dd>
+          <dt>AI &amp; research</dt><dd>ChatGPT, Claude, Gemini</dd>
+          <dt>Productivity</dt><dd>Microsoft Teams, Slack, Google Workspace, Confluence</dd>
+        </dl>
+      </section>
+    </article>
+  </div>
+</div>
+
+
+<!-- Bottom sheet tabs = main navigation -->
+<nav class="tabs" aria-label="Sections">
+  <ul>
+    <li><a href="#home" data-tab="home">Home</a></li>
+    <li><a href="#projects" data-tab="projects">Projects</a></li>
+    <li><a href="#services" data-tab="services">Services</a></li>
+    <li><a href="#about" data-tab="about">About</a></li>
+    <li><a href="#contact" data-tab="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Lightbox for project images -->
+<dialog class="lb" id="lb" aria-label="Enlarged image">
+  <button class="btn" type="button" id="lb-close">Close ✕</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+
+<script>
+/* ==========================================================
+   Small, dependency-free script. Parts:
+   1. helpers   2. row numbers   3. terminal
+   4. messy table   5. scroll spy   6. lightbox
+   ========================================================== */
+
+/* 1. Helpers */
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+// Visitors who prefer less motion get the final state straight away
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const behavior = reduce ? 'auto' : 'smooth';
+
+/* 2. Row numbers down the left edge (design motif) */
+$('#gutter').innerHTML = Array.from({ length: 60 }, (_, i) => `<span>${i + 1}</span>`).join('');
+
+/* 3. TERMINAL ---------------------------------------------------- */
+const out = $('#term-out');
+let fast = false;                       // true = skip the typing delays
+const sleep = ms => new Promise(r => setTimeout(r, fast || reduce ? 0 : ms));
+
+// Colour SQL keywords and strings
+const highlight = t => t
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/\b(SELECT|FROM|WHERE)\b/g, '<span class="kw">$1</span>')
+  .replace(/('[^']*'?)/g, '<span class="st">$1</span>');
+
+// Add a line to the terminal and return it
+function addLine(html, cls = '') {
+  const d = document.createElement('div');
+  d.className = 'tl ' + cls;
+  d.innerHTML = html;
+  out.appendChild(d);
+  return d;
+}
+
+// Type a query character by character, with a blinking cursor
+async function typeQuery(text) {
+  const d = addLine('<span class="ps">mysql&gt;</span> <span class="typed"></span><span class="cursor"></span>');
+  for (let i = 1; i <= text.length; i++) {
+    $('.typed', d).innerHTML = highlight(text.slice(0, i));
+    await sleep(22 + Math.random() * 28);
+  }
+  $('.cursor', d).remove();
+  await sleep(350);
+}
+
+// Idle prompt with a blinking cursor at the end
+const idlePrompt = () => addLine('<span class="ps">mysql&gt;</span> <span class="cursor"></span>', 'idle');
+
+// Result tables
+const nameTable = '<div class="rt two"><div class="rr head"><span>name</span><span>role</span></div><div class="rr"><span>Viktorija</span><span>Senior Data Analyst</span></div></div><div class="dim">1 row in set</div>';
+const projectRows = [
+  ['1', 'nyc_flights_data_cleaning', 'cleaning', '#p1'],
+  ['2', 'nyc_flights_sql_analysis', 'database', '#p2'],
+  ['3', 'bank_marketing_campaign_visuals', 'visualisation', '#p3'],
+  ['4', 'bank_marketing_lead_scoring', 'prediction', '#p4'],
+];
+const projectTable = '<div class="rt"><div class="rr head"><span>id</span><span>project (click to open)</span><span></span></div>' +
+  projectRows.map(r => `<a class="rr" href="${r[3]}"><span>${r[0]}</span><b>${r[1]}</b><span class="label">${r[2]}</span></a>`).join('') +
+  '</div><div class="dim">4 rows in set</div>';
+
+// The opening script: two queries, one after another
+const intro = (async () => {
+  await sleep(500);
+  await typeQuery("SELECT name, role FROM analysts WHERE name = 'Viktorija';");
+  addLine(nameTable);
+  await sleep(500);
+  await typeQuery('SELECT * FROM projects;');
+  addLine(projectTable);
+  idlePrompt();
+})();
+
+// Suggestion chips: type a short query, then scroll to the section
+$$('.chip').forEach(chip => chip.addEventListener('click', async () => {
+  fast = true;                           // finish the intro quickly if still running
+  await intro;
+  fast = false;
+  $$('.idle, .chipline', out).forEach(n => n.remove());
+  await typeQuery(chip.dataset.q);
+  addLine(`<span class="dim">-- jumping to ${chip.textContent}...</span>`, 'chipline');
+  await sleep(400);
+  $(chip.dataset.go).scrollIntoView({ behavior, block: 'start' });
+  idlePrompt();
+}));
+
+/* 4. MESSY TABLE ------------------------------------------------- */
+const mt = $('#mt'), card = $('#messy'), hint = $('#hint');
+let isClean = false;
+// Show the messy or tidy text in each cell, with a quick fade
+function setCells(clean) {
+  $$('td', mt).forEach((td, i) => {
+    const swap = () => {
+      td.innerHTML = '<span></span>';
+      td.firstChild.textContent = clean ? td.dataset.c : td.dataset.m;
+      td.classList.toggle('flag', clean && td.classList.contains('blank'));
+      td.classList.toggle('ok', clean && !td.classList.contains('blank'));
+    };
+    if (!td.firstChild) { swap(); return; }          // first paint: no animation
+    td.classList.add('out');
+    setTimeout(() => { swap(); td.classList.remove('out'); }, reduce ? 0 : 200 + i * 40);
+  });
+  mt.classList.toggle('clean', clean);
+  card.setAttribute('aria-pressed', clean);
+  hint.textContent = clean
+    ? 'status: clean. names tidied, blank flagged as n/a, duplicate removed.'
+    : 'status: messy. 1 blank, 1 duplicate, inconsistent case and spaces.';
+}
+setCells(false);
+// Hover cleans it; click/Enter toggles (for touch + keyboard)
+card.addEventListener('mouseenter', () => { if (!isClean) { isClean = true; setCells(true); } });
+card.addEventListener('click', () => { isClean = !isClean; setCells(isClean); });
+card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
+
+/* 5. SCROLL SPY: highlights the current tab and the cell reference */
+const tabs = $$('.tabs a');
+const ref = $('#cellref');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    ref.textContent = e.target.dataset.cell;
+    tabs.forEach(a => {
+      if (a.dataset.tab === e.target.dataset.tab) {
+        a.setAttribute('aria-current', 'true');
+        a.closest('ul').scrollTo({ left: a.offsetLeft - 40, behavior });   // keeps the tab visible on mobile
+      } else a.removeAttribute('aria-current');
+    });
+  });
+}, { rootMargin: '-35% 0px -60% 0px' });   // fires when a section crosses the upper-middle of the screen
+$$('[data-cell]').forEach(s => spy.observe(s));
+tabs[0].setAttribute('aria-current', 'true');
+
+/* 6. LIGHTBOX: click an image to see it full size */
+const lb = $('#lb'), lbImg = $('#lb-img');
+$$('.zoom').forEach(btn => btn.addEventListener('click', () => {
+  const img = $('img', btn);
+  lbImg.src = img.src;
+  lbImg.alt = img.alt;
+  lb.showModal();
+}));
+$('#lb-close').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });   // click outside to close
+
+// Copy-email button in the contact card
+const copyBtn = document.getElementById('copy-email');
+if (copyBtn) {
+  copyBtn.addEventListener('click', async () => {
+    const label = copyBtn.querySelector('span');
+    try { await navigator.clipboard.writeText(copyBtn.dataset.email); label.textContent = 'Copied!'; }
+    catch (e) { window.location.href = 'mailto:' + copyBtn.dataset.email; }  // fallback: open the mail app
+    setTimeout(() => { label.textContent = 'Copy email'; }, 2000);
+  });
+}
+
+// Resume dialog: open from the top bar, close with the X, the Esc key, or after Download
+const resume = document.getElementById('resume');
+const openResume = document.getElementById('open-resume');
+const closeResume = document.getElementById('close-resume');
+function showResume(show) {
+  resume.hidden = !show;
+  document.body.classList.toggle('no-scroll', show);
+  (show ? closeResume : openResume).focus();   // move keyboard focus sensibly
+}
+openResume.addEventListener('click', () => showResume(true));
+closeResume.addEventListener('click', () => showResume(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !resume.hidden) showResume(false); });
+</script>
+</body>
+</html>
